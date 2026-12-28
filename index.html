@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic page metadata and mobile responsiveness -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Online Application &amp; Registration Form | BCSL504</title>
+
+    <!-- Link to external CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Load jQuery library from official CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+
+    <!-- Link to our custom JavaScript & jQuery file -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- ==================== HEADER SECTION ==================== -->
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="logo-badge" aria-hidden="true">
+                <!-- Simple inline SVG graduation cap icon -->
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10L12 5 2 10l10 5 10-5z"></path>
+                    <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path>
+                    <path d="M22 10v6"></path>
+                </svg>
+            </div>
+            <div class="header-text">
+                <p class="header-tag">BCSL504 Web Technology Lab &bull; Assignment 2</p>
+                <h1>Student Online Application &amp; Registration Form</h1>
+                <p class="header-subtitle">Complete all required fields accurately and submit your application.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="container main-content">
+
+        <!-- Intro / instruction bar -->
+        <div class="info-banner">
+            <span class="info-icon" aria-hidden="true">i</span>
+            <p>Fields marked with <span class="required-star">*</span> are mandatory. Review your details carefully before submitting.</p>
+        </div>
+
+        <!-- Form container card -->
+        <section class="form-card" aria-labelledby="form-heading">
+            <h2 id="form-heading" class="visually-hidden">Application Form</h2>
+
+            <!-- Error summary box (shown by jQuery if validation fails) -->
+            <div id="formErrorSummary" class="alert alert-error hidden" role="alert" aria-live="polite">
+                <strong>Please fix the following errors before submitting:</strong>
+                <ul id="errorSummaryList"></ul>
+            </div>
+
+            <!--
+                action="process.php" sends data to PHP file on submit.
+                method="POST" sends data securely inside the HTTP request body.
+                novalidate disables default browser popups so our JS/jQuery validation handles errors cleanly.
+            -->
+            <form id="registrationForm" action="process.php" method="POST" novalidate>
+
+                <!-- SECTION 1: Personal Details -->
+                <fieldset class="form-section">
+                    <legend class="section-title">
+                        <span class="step-badge">1</span>
+                        Personal Details
+                    </legend>
+
+                    <div class="form-grid">
+                        <!-- Full Name -->
+                        <div class="form-group full-width">
+                            <label for="fullName">Full Name <span class="required-star">*</span></label>
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="full_name"
+                                placeholder="Enter your full name (e.g., Aarav Sharma)"
+                                maxlength="100"
+                                autocomplete="name"
+                                required
+                            >
+                            <span class="error-message" id="fullNameError"></span>
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div class="form-group">
+                            <label for="dob">Date of Birth <span class="required-star">*</span></label>
+                            <input
+                                type="date"
+                                id="dob"
+                                name="dob"
+                                required
+                            >
+                            <span class="error-message" id="dobError"></span>
+                        </div>
+
+                        <!-- Gender (Radio Buttons) -->
+                        <div class="form-group">
+                            <span class="group-label">Gender <span class="required-star">*</span></span>
+                            <div class="radio-group" id="genderGroup" role="radiogroup" aria-label="Gender">
+                                <label class="option-chip">
+                                    <input type="radio" name="gender" value="Male" required>
+                                    <span>Male</span>
+                                </label>
+                                <label class="option-chip">
+                                    <input type="radio" name="gender" value="Female">
+                                    <span>Female</span>
+                                </label>
+                                <label class="option-chip">
+                                    <input type="radio" name="gender" value="Other">
+                                    <span>Other</span>
+                                </label>
+                            </div>
+                            <span class="error-message" id="genderError"></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- SECTION 2: Contact Information -->
+                <fieldset class="form-section">
+                    <legend class="section-title">
+                        <span class="step-badge">2</span>
+                        Contact Information
+                    </legend>
+
+                    <div class="form-grid">
+                        <!-- Email Address -->
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required-star">*</span></label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="example@email.com"
+                                maxlength="120"
+                                autocomplete="email"
+                                required
+                            >
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+
+                        <!-- Mobile Number -->
+                        <div class="form-group">
+                            <label for="mobile">Mobile Number <span class="required-star">*</span></label>
+                            <input
+                                type="tel"
+                                id="mobile"
+                                name="mobile"
+                                placeholder="Enter 10-digit mobile number"
+                                maxlength="10"
+                                inputmode="numeric"
+                                autocomplete="tel"
+                                required
+                            >
+                            <span class="field-hint">Digits only (10 numbers, no spaces or +91)</span>
+                            <span class="error-message" id="mobileError"></span>
+                        </div>
+
+                        <!-- Residential Address -->
+                        <div class="form-group full-width">
+                            <div class="label-row">
+                                <label for="address">Address <span class="required-star">*</span></label>
+                                <span class="counter-text" id="addressCount">0 / 300 characters</span>
+                            </div>
+                            <textarea
+                                id="address"
+                                name="address"
+                                rows="3"
+                                maxlength="300"
+                                placeholder="House/Flat No., Street, City, State, PIN Code"
+                                autocomplete="street-address"
+                                required
+                            ></textarea>
+                            <span class="error-message" id="addressError"></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- SECTION 3: Academic Details & Skills -->
+                <fieldset class="form-section">
+                    <legend class="section-title">
+                        <span class="step-badge">3</span>
+                        Academic Details &amp; Skills
+                    </legend>
+
+                    <div class="form-grid">
+                        <!-- Course Applying For -->
+                        <div class="form-group">
+                            <label for="course">Course Applying For <span class="required-star">*</span></label>
+                            <select id="course" name="course" required>
+                                <option value="">-- Select a Course --</option>
+                                <option value="B.E. / B.Tech (Computer Science)">B.E. / B.Tech (Computer Science)</option>
+                                <option value="B.E. / B.Tech (Information Science)">B.E. / B.Tech (Information Science)</option>
+                                <option value="B.E. / B.Tech (Electronics & Communication)">B.E. / B.Tech (Electronics &amp; Communication)</option>
+                                <option value="BCA (Bachelor of Computer Applications)">BCA (Bachelor of Computer Applications)</option>
+                                <option value="MCA (Master of Computer Applications)">MCA (Master of Computer Applications)</option>
+                                <option value="M.Tech (Data Science & AI)">M.Tech (Data Science &amp; AI)</option>
+                            </select>
+                            <span class="error-message" id="courseError"></span>
+                        </div>
+
+                        <!-- Educational Qualification -->
+                        <div class="form-group">
+                            <label for="qualification">Educational Qualification <span class="required-star">*</span></label>
+                            <select id="qualification" name="qualification" required>
+                                <option value="">-- Select Highest Qualification --</option>
+                                <option value="SSLC / 10th Standard">SSLC / 10th Standard</option>
+                                <option value="PUC / 12th Standard">PUC / 12th Standard</option>
+                                <option value="Diploma in Engineering">Diploma in Engineering</option>
+                                <option value="Bachelor's Degree (UG)">Bachelor's Degree (UG)</option>
+                                <option value="Master's Degree (PG)">Master's Degree (PG)</option>
+                            </select>
+                            <span class="error-message" id="qualificationError"></span>
+                        </div>
+
+                        <!-- Skills (Checkboxes with array name skills[] for PHP) -->
+                        <div class="form-group full-width">
+                            <div class="label-row">
+                                <span class="group-label">Skills <span class="required-star">*</span></span>
+                                <span class="counter-text" id="skillsCount">0 selected</span>
+                            </div>
+                            <div class="checkbox-grid" id="skillsGroup">
+                                <label class="option-chip">
+                                    <input type="checkbox" name="skills[]" value="HTML5 & CSS3">
+                                    <span>HTML5 &amp; CSS3</span>
+                                </label>
+                                <label class="option-chip">
+                                    <input type="checkbox" name="skills[]" value="JavaScript / jQuery">
+                                    <span>JavaScript / jQuery</span>
+                                </label>
+                                <label class="option-chip">
+                                    <input type="checkbox" name="skills[]" value="PHP">
+                                    <span>PHP</span>
+                                </label>
+                                <label class="option-chip">
+                                    <input type="checkbox" name="skills[]" value="Python">
+                                    <span>Python</span>
+                                </label>
+                                <label class="option-chip">
+                                    <input type="checkbox" name="skills[]" value="Java">
+                                    <span>Java</span>
+                                </label>
+                                <label class="option-chip">
+                                    <input type="checkbox" name="skills[]" value="C / C++">
+                                    <span>C / C++</span>
+                                </label>
+                                <label class="option-chip">
+                                    <input type="checkbox" name="skills[]" value="SQL / Databases">
+                                    <span>SQL / Databases</span>
+                                </label>
+                                <label class="option-chip">
+                                    <input type="checkbox" name="skills[]" value="Communication">
+                                    <span>Communication</span>
+                                </label>
+                            </div>
+                            <span class="error-message" id="skillsError"></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- SECTION 4: Declaration -->
+                <fieldset class="form-section declaration-section">
+                    <legend class="section-title">
+                        <span class="step-badge">4</span>
+                        Declaration
+                    </legend>
+
+                    <div class="declaration-box" id="declarationBox">
+                        <label class="checkbox-declaration" for="declaration">
+                            <input type="checkbox" id="declaration" name="declaration" value="Yes" required>
+                            <span>
+                                I hereby declare that all the information provided above is true, complete, and correct to the best of my knowledge and belief. I understand that any false information may lead to the cancellation of my application.
+                            </span>
+                        </label>
+                    </div>
+                    <span class="error-message" id="declarationError"></span>
+                </fieldset>
+
+                <!-- Live submission notice (shown briefly by jQuery before POST redirect) -->
+                <div id="submitNotice" class="alert alert-info hidden" role="status">
+                    Validating and submitting your application... Please wait.
+                </div>
+
+                <!-- Form Action Buttons -->
+                <div class="form-actions">
+                    <button type="reset" id="resetBtn" class="btn btn-secondary">Clear Form</button>
+                    <button type="submit" id="submitBtn" class="btn btn-primary">Submit Application</button>
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER SECTION ==================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Student Online Application Portal &bull; BCSL504 Web Technology Lab Assignment 2</p>
+            <p class="footer-note">Built using HTML5, CSS3, JavaScript, jQuery &amp; PHP</p>
+        </div>
+    </footer>
+
+</body>
+</html>
